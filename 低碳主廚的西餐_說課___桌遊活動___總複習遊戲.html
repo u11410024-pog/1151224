@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>低碳主廚的西餐：說課 × 桌遊活動 × 總複習遊戲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@500;700;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-dark: #2b1e16;
+      --bg-panel: #f5ebd6;
+      --bg-panel-dark: #e6d5b8;
+      --border-color: #1a110a;
+      --accent-red: #d94136;
+      --accent-blue: #2e67c2;
+      --accent-green: #388e3c;
+      --accent-gold: #f5a623;
+    }
+
+    body {
+      font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        linear-gradient(45deg, #35251b 25%, transparent 25%),
+        linear-gradient(-45deg, #35251b 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #35251b 75%),
+        linear-gradient(-45deg, transparent 75%, #35251b 75%);
+      background-size: 32px 32px;
+      background-position: 0 0, 0 16px, 16px -16px, -16px 0px;
+      color: #1a110a;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .font-pixel-num {
+      font-family: 'Silkscreen', 'DotGothic16', monospace;
+    }
+
+    .pixel-box {
+      background-color: var(--bg-panel);
+      border: 4px solid var(--border-color);
+      box-shadow: 6px 6px 0px var(--border-color);
+      border-radius: 2px;
+    }
+
+    .pixel-box-sm {
+      border: 3px solid var(--border-color);
+      box-shadow: 4px 4px 0px var(--border-color);
+      border-radius: 2px;
+    }
+
+    .pixel-btn {
+      border: 3px solid var(--border-color);
+      box-shadow: 0 4px 0 var(--border-color);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s;
+      cursor: pointer;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .pixel-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .pixel-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 0px 0 var(--border-color);
+    }
+
+    .pixel-btn-active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--border-color) !important;
+      filter: brightness(0.96);
+    }
+
+    svg.pixel-art {
+      shape-rendering: crispEdges;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #2b1e16;
+      border-left: 2px solid #1a110a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f5a623;
+      border: 2px solid #1a110a;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .pitch-notes-hidden .pitch-note {
+      display: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-2 sm:p-4">
+
+  <!-- 頂部主導覽列 -->
+  <header class="w-full max-w-7xl mx-auto mb-4">
+    <div class="pixel-box p-3 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-amber-300 pixel-box-sm flex items-center justify-center shrink-0">
+            <svg class="w-9 h-9 pixel-art" viewBox="0 0 16 16" fill="none">
+              <rect x="4" y="1" width="8" height="2" fill="#FFFFFF"/>
+              <rect x="2" y="3" width="12" height="4" fill="#FFFFFF"/>
+              <rect x="3" y="2" width="1" height="1" fill="#1a110a"/>
+              <rect x="12" y="2" width="1" height="1" fill="#1a110a"/>
+              <rect x="4" y="0" width="8" height="1" fill="#1a110a"/>
+              <rect x="1" y="3" width="1" height="4" fill="#1a110a"/>
+              <rect x="14" y="3" width="1" height="4" fill="#1a110a"/>
+              <rect x="3" y="7" width="10" height="2" fill="#e6d5b8"/>
+              <rect x="2" y="7" width="1" height="2" fill="#1a110a"/>
+              <rect x="13" y="7" width="1" height="2" fill="#1a110a"/>
+              <rect x="3" y="9" width="10" height="1" fill="#1a110a"/>
+              <rect x="5" y="11" width="6" height="4" fill="#2e67c2"/>
+              <rect x="6" y="10" width="4" height="1" fill="#2e67c2"/>
+              <rect x="6" y="15" width="4" height="1" fill="#2e67c2"/>
+              <rect x="6" y="11" width="2" height="2" fill="#4caf50"/>
+              <rect x="8" y="13" width="2" height="2" fill="#4caf50"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-3xl font-black tracking-wide text-[#1a110a] leading-tight">
+              低碳主廚的西餐
+            </h1>
+            <p class="text-xs sm:text-sm text-[#5a4636] font-bold">
+              說課簡報 × 桌遊出菜活動 × 總複習遊戲
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openOridDrawer()" class="pixel-btn bg-sky-500 hover:bg-sky-400 text-white font-bold px-3 py-2 text-xs sm:text-sm flex items-center gap-1">
+            <span>📝</span>
+            <span>ORID 紀錄</span>
+          </button>
+          <button onclick="resetAllStorage()" class="pixel-btn bg-rose-600 hover:bg-rose-500 text-white font-bold px-3 py-2 text-xs sm:text-sm flex items-center gap-1" title="清除暫存並重置">
+            <span>↺</span>
+            <span>重置</span>
+          </button>
+          <button id="btnMute" onclick="toggleMute()" class="pixel-btn bg-stone-200 hover:bg-stone-100 text-[#1a110a] font-bold px-3 py-2 text-sm" title="切換音效">
+            🔊
+          </button>
+        </div>
+      </div>
+
+      <nav class="grid grid-cols-3 gap-2 pt-2 border-t-4 border-[#1a110a]/20" aria-label="主模式切換">
+        <button id="modeBtn-pitch" onclick="switchMode('pitch')" class="pixel-btn py-2.5 px-2 sm:px-4 text-xs sm:text-base font-black flex items-center justify-center gap-1.5">
+          <span>🎤</span>
+          <span>1. 說課簡報</span>
+        </button>
+        <button id="modeBtn-game" onclick="switchMode('game')" class="pixel-btn py-2.5 px-2 sm:px-4 text-xs sm:text-base font-black flex items-center justify-center gap-1.5">
+          <span>🍽️</span>
+          <span>2. 桌遊活動</span>
+        </button>
+        <button id="modeBtn-arcade" onclick="switchMode('arcade')" class="pixel-btn py-2.5 px-2 sm:px-4 text-xs sm:text-base font-black flex items-center justify-center gap-1.5">
+          <span>🕹️</span>
+          <span>3. 總複習遊戲</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 模式 1：說課簡報 -->
+  <section id="view-pitch" class="w-full max-w-7xl mx-auto flex-1 flex flex-col gap-4">
+    <div class="pixel-box p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="bg-amber-400 border-2 border-[#1a110a] px-2.5 py-1 text-xs sm:text-sm font-black">教學演示簡報</span>
+        <span id="pitchSlideCounter" class="font-pixel-num text-sm sm:text-base font-bold text-[#1a110a]">SLIDE 1 / 5</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnToggleNotes" onclick="togglePitchNotes()" class="pixel-btn bg-stone-100 text-[#1a110a] font-bold px-3 py-1.5 text-xs sm:text-sm">
+          💡 重點提示：開
+        </button>
+        <button onclick="toggleFullscreenPitch()" class="pixel-btn bg-emerald-500 text-white font-bold px-3 py-1.5 text-xs sm:text-sm">
+          ⛶ 全螢幕
+        </button>
+      </div>
+    </div>
+
+    <div id="pitchStage" class="pixel-box p-4 sm:p-7 flex-1 flex flex-col justify-between gap-6">
+      <div id="pitchSlideContent" class="space-y-5 animate-pop"></div>
+
+      <div class="pt-4 border-t-4 border-[#1a110a]/20 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="prevSlide()" class="pixel-btn bg-stone-200 text-[#1a110a] font-black px-4 py-2 text-sm sm:text-base">
+          ◀ 上一頁
+        </button>
+        <div id="pitchDots" class="flex items-center gap-2 flex-wrap justify-center"></div>
+        <button onclick="nextSlide()" class="pixel-btn bg-amber-400 text-[#1a110a] font-black px-4 py-2 text-sm sm:text-base">
+          下一頁 ▶
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模式 2：桌遊活動 -->
+  <section id="view-game" class="w-full max-w-7xl mx-auto flex-1 flex flex-col gap-4 hidden">
+    <div class="pixel-box p-3 sm:p-4 flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="bg-emerald-500 text-white border-2 border-[#1a110a] px-2.5 py-1 text-xs sm:text-sm font-black">五回合西餐桌遊</span>
+          <span class="text-xs sm:text-sm font-bold text-[#5a4636]">點擊組名可修改｜揭曉前請勿翻開碳排</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnToggleAllCarbon" onclick="toggleAllCarbon()" class="pixel-btn bg-amber-400 hover:bg-amber-300 text-[#1a110a] font-bold px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+            <span id="toggleAllIcon">👁️</span>
+            <span id="toggleAllText">全部顯示</span>
+          </button>
+          <button onclick="openRankingModal()" class="pixel-btn bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+            <span>🏆</span>
+            <span>總排行</span>
+          </button>
+        </div>
+      </div>
+      <div class="grid grid-cols-5 gap-2 pt-2 border-t-4 border-[#1a110a]/20" id="roundTabs"></div>
+    </div>
+
+    <div id="teamsContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch flex-1"></div>
+  </section>
+
+  <!-- 模式 3：總複習遊戲 -->
+  <section id="view-arcade" class="w-full max-w-7xl mx-auto flex-1 flex flex-col gap-4 hidden">
+    <div class="pixel-box p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="arcadeTab-duel" onclick="switchArcadeGame('duel')" class="pixel-btn px-4 py-2 text-sm sm:text-base font-black">
+          ⚔️ 碳排比大小大挑戰
+        </button>
+        <button id="arcadeTab-quiz" onclick="switchArcadeGame('quiz')" class="pixel-btn px-4 py-2 text-sm sm:text-base font-black">
+          ⚡ 低碳主廚快問快答
+        </button>
+      </div>
+      <div class="flex items-center gap-3 bg-[#2a211c] text-amber-300 px-3 py-1.5 border-2 border-[#1a110a] font-pixel-num text-xs sm:text-sm">
+        <span>SCORE: <strong id="arcadeScore">0</strong></span>
+        <span>COMBO: <strong id="arcadeCombo">0</strong>x</span>
+      </div>
+    </div>
+
+    <div id="arcadeContainer" class="pixel-box p-4 sm:p-6 flex-1 flex flex-col justify-between gap-4"></div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="w-full max-w-7xl mx-auto mt-4 text-center">
+    <div class="inline-block bg-[#1a110a]/85 text-amber-200 px-4 py-1 text-xs sm:text-sm border-2 border-[#1a110a]">
+      單位：kg CO₂e｜支援鍵盤 ←/→ 翻頁說課｜本機 localStorage 自動暫存
+    </div>
+  </footer>
+
+  <!-- 選食材彈窗 -->
+  <div id="ingredientModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="pixel-box w-full max-w-4xl max-h-[92vh] flex flex-col animate-pop overflow-hidden">
+      <div id="modalHeader" class="p-3 sm:p-4 border-b-4 border-[#1a110a] flex items-center justify-between text-white">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span class="text-2xl">🍳</span>
+          <h2 id="modalTitle" class="text-lg sm:text-2xl font-bold">第 1 組 - 開胃菜</h2>
+        </div>
+        <button onclick="closeIngredientModal()" class="pixel-btn bg-stone-100 text-[#1a110a] font-bold px-3 py-1 text-sm">
+          ✕ 關閉
+        </button>
+      </div>
+
+      <div class="p-3 sm:p-4 overflow-y-auto flex-1 space-y-4 bg-[#f5ebd6]">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#e6d5b8] p-2.5 pixel-box-sm">
+          <div class="flex items-center gap-2">
+            <button id="filterAllBtn" onclick="setIngredientFilter('all')" class="pixel-btn px-3 py-1 text-sm font-bold bg-amber-400 text-[#1a110a]">
+              全部食材 (19)
+            </button>
+            <button id="filterRoundBtn" onclick="setIngredientFilter('round')" class="pixel-btn px-3 py-1 text-sm font-bold bg-stone-100 text-[#1a110a]">
+              本回合相關
+            </button>
+          </div>
+          <div id="modalDishPreview" class="flex items-center gap-2 text-sm sm:text-base font-bold bg-white px-3 py-1 border-2 border-[#1a110a]">
+            <span>已選 0 項食材</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-xs sm:text-sm font-bold text-[#5a4636] mb-2">
+            ① 點選食材（建議 2～3 種，再於下方設定產地運送與包裝）：
+          </div>
+          <div id="ingredientGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2"></div>
+        </div>
+
+        <div id="selectedConfigSection" class="hidden space-y-2.5 pt-2 border-t-4 border-[#1a110a]/20">
+          <div class="text-xs sm:text-sm font-bold text-[#5a4636]">
+            ② 設定各食材的「產地・運送」與「包裝」：
+          </div>
+          <div id="selectedConfigList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div class="p-3 sm:p-4 border-t-4 border-[#1a110a] bg-[#e6d5b8] flex items-center justify-between gap-3">
+        <button onclick="clearCurrentSelection()" class="pixel-btn bg-stone-200 hover:bg-stone-100 text-[#1a110a] font-bold px-4 py-2 text-sm sm:text-base">
+          清空重選
+        </button>
+        <button onclick="confirmServe()" class="pixel-btn bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-6 py-2 text-base sm:text-lg flex items-center gap-2">
+          <span>🍽️</span>
+          <span>確認上菜</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 總排行彈窗 -->
+  <div id="rankingModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="pixel-box w-full max-w-4xl max-h-[90vh] flex flex-col animate-pop overflow-hidden">
+      <div class="p-3 sm:p-4 border-b-4 border-[#1a110a] bg-amber-500 text-[#1a110a] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🏆</span>
+          <h2 class="text-xl sm:text-2xl font-black">5 回合累積總排行</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnRevealRanking" onclick="toggleRankingReveal()" class="pixel-btn bg-white text-[#1a110a] font-bold px-3 py-1 text-sm">
+            👁️ 揭曉數值
+          </button>
+          <button onclick="closeRankingModal()" class="pixel-btn bg-stone-100 text-[#1a110a] font-bold px-3 py-1 text-sm">
+            ✕ 關閉
+          </button>
+        </div>
+      </div>
+      <div id="rankingContent" class="p-4 overflow-y-auto flex-1 bg-[#f5ebd6] space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ORID 反思紀錄彈窗 -->
+  <div id="oridModal" class="fixed inset-0 bg-black/75 z-50 hidden flex items-center justify-center p-2 sm:p-4">
+    <div class="pixel-box w-full max-w-3xl max-h-[92vh] flex flex-col animate-pop overflow-hidden">
+      <div class="p-3 sm:p-4 border-b-4 border-[#1a110a] bg-sky-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📝</span>
+          <h2 class="text-lg sm:text-2xl font-black">ORID 焦點討論與反思紀錄</h2>
+        </div>
+        <button onclick="closeOridDrawer()" class="pixel-btn bg-stone-100 text-[#1a110a] font-bold px-3 py-1 text-sm">
+          ✕ 關閉
+        </button>
+      </div>
+      <div class="p-4 overflow-y-auto flex-1 bg-[#f5ebd6] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#e6d5b8] p-2.5 pixel-box-sm">
+          <span class="text-xs sm:text-sm font-bold text-[#5a4636]">可自動帶入目前桌遊數據，或手動填寫各組回饋：</span>
+          <button onclick="autoFillOridFromGame()" class="pixel-btn bg-amber-400 text-[#1a110a] font-bold px-3 py-1 text-xs sm:text-sm">
+            ⚡ 自動帶入最高/最低碳排
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white p-3 pixel-box-sm">
+            <label class="block text-sm font-black text-sky-700 mb-1">O（客觀事實）最高／最低碳排菜色</label>
+            <textarea id="orid-o" rows="3" oninput="saveOridField('o', this.value)" class="w-full border-2 border-[#1a110a] p-2 text-sm bg-[#faf6ee]" placeholder="例：第1組最高為香煎牛肉佐烤甜椒..."></textarea>
+          </div>
+          <div class="bg-white p-3 pixel-box-sm">
+            <label class="block text-sm font-black text-rose-700 mb-1">R（情緒感受）意外數據與捨棄心情</label>
+            <textarea id="orid-r" rows="3" oninput="saveOridField('r', this.value)" class="w-full border-2 border-[#1a110a] p-2 text-sm bg-[#faf6ee]" placeholder="例：原本以為進口水果最可怕，結果牛肉更高..."></textarea>
+          </div>
+          <div class="bg-white p-3 pixel-box-sm">
+            <label class="block text-sm font-black text-emerald-700 mb-1">I（詮釋歸納）低碳排食材的共同特徵</label>
+            <textarea id="orid-i" rows="3" oninput="saveOridField('i', this.value)" class="w-full border-2 border-[#1a110a] p-2 text-sm bg-[#faf6ee]" placeholder="例：蔬食、豆類與根莖類生產碳排遠低於反芻動物..."></textarea>
+          </div>
+          <div class="bg-white p-3 pixel-box-sm">
+            <label class="block text-sm font-black text-amber-700 mb-1">D（行動決定）未來一週的替代方案</label>
+            <textarea id="orid-d" rows="3" oninput="saveOridField('d', this.value)" class="w-full border-2 border-[#1a110a] p-2 text-sm bg-[#faf6ee]" placeholder="例：將牛肉燉飯改為香菇菠菜義大利麵，並自備環保袋..."></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="p-3 sm:p-4 border-t-4 border-[#1a110a] bg-[#e6d5b8] flex flex-wrap items-center justify-between gap-2">
+        <button onclick="copyOridSummary()" class="pixel-btn bg-emerald-500 text-white font-bold px-4 py-2 text-sm">
+          📋 複製摘要
+        </button>
+        <button onclick="exportOridTxt()" class="pixel-btn bg-amber-400 text-[#1a110a] font-bold px-4 py-2 text-sm">
+          ⬇ 下載紀錄 (.txt)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden">
+    <div class="pixel-box-sm bg-[#1a110a] text-amber-300 px-5 py-2.5 text-sm sm:text-base font-bold animate-pop">
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 音效系統
+    // ==========================================
+    let audioCtx = null;
+    let isMuted = false;
+
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, duration = 0.08, type = 'square', delay = 0) {
+      if (isMuted) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const SFX = {
+      beep: () => playTone(520, 0.06, 'square'),
+      click: () => playTone(660, 0.05, 'square'),
+      cancel: () => playTone(320, 0.08, 'sawtooth'),
+      serve: () => {
+        playTone(523, 0.08, 'square', 0);
+        playTone(659, 0.08, 'square', 0.08);
+        playTone(784, 0.16, 'square', 0.16);
+      },
+      reveal: () => {
+        playTone(440, 0.07, 'triangle', 0);
+        playTone(587, 0.07, 'triangle', 0.07);
+        playTone(880, 0.2, 'triangle', 0.14);
+      },
+      correct: () => {
+        playTone(587, 0.07, 'square', 0);
+        playTone(880, 0.14, 'square', 0.07);
+      },
+      wrong: () => {
+        playTone(240, 0.12, 'sawtooth', 0);
+        playTone(180, 0.18, 'sawtooth', 0.11);
+      }
+    };
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById('btnMute').textContent = isMuted ? '🔇' : '🔊';
+      if (!isMuted) SFX.beep();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+    }
+
+    // ==========================================
+    // 2. 資料庫
+    // ==========================================
+    const STORAGE_KEY = 'low_carbon_chef_suite_v1';
+
+    const ROUNDS = [
+      { id: 'appetizer', num: 1, name: '開胃菜', short: '1. 開胃菜' },
+      { id: 'soup', num: 2, name: '湯品', short: '2. 湯品' },
+      { id: 'salad', num: 3, name: '沙拉', short: '3. 沙拉' },
+      { id: 'primi', num: 4, name: '前主菜', short: '4. 前主菜' },
+      { id: 'main', num: 5, name: '主菜', short: '5. 主菜' }
+    ];
+
+    const PACKAGING_CARBON = { 'PP': 0.04, '玻璃': 1.00 };
+
+    const INGREDIENTS = [
+      { id: '鮭魚', name: '鮭魚', food: 5.31, emoji: '🐟', origins: [{ id: '加拿大・空運', label: '加拿大・空運', carbon: 4.62 }, { id: '加拿大・海運', label: '加拿大・海運', carbon: 0.04 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '牛肉', name: '牛肉', food: 59.60, emoji: '🥩', origins: [{ id: '美國・空運', label: '美國・空運', carbon: 4.62 }, { id: '美國・海運', label: '美國・海運', carbon: 0.04 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '羊肉', name: '羊肉', food: 26.75, emoji: '🍖', origins: [{ id: '澳洲・空運', label: '澳洲・空運', carbon: 4.62 }, { id: '澳洲・海運', label: '澳洲・海運', carbon: 0.04 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '肥豬肉', name: '肥豬肉', food: 8.35, emoji: '🥓', origins: [{ id: '西班牙・空運', label: '西班牙・空運', carbon: 4.62 }, { id: '西班牙・海運', label: '西班牙・海運', carbon: 0.04 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '里肌豬肉', name: '里肌豬肉', food: 7.50, emoji: '🥩', origins: [{ id: '丹麥・空運', label: '丹麥・空運', carbon: 4.62 }, { id: '丹麥・海運', label: '丹麥・海運', carbon: 0.04 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '雞肉', name: '雞肉', food: 6.10, emoji: '🍗', origins: [{ id: '美國・空運', label: '美國・空運', carbon: 4.62 }, { id: '美國・海運', label: '美國・海運', carbon: 0.04 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '番茄', name: '番茄', food: 1.32, emoji: '🍅', origins: [{ id: '日本・空運', label: '日本・空運', carbon: 1.16 }, { id: '日本・海運', label: '日本・海運', carbon: 0.01 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '花椰菜', name: '花椰菜', food: 0.57, emoji: '🥦', origins: [{ id: '越南・空運', label: '越南・空運', carbon: 1.16 }, { id: '越南・海運', label: '越南・海運', carbon: 0.01 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '豆芽菜', name: '豆芽菜', food: 1.39, emoji: '🌱', origins: [{ id: '越南・空運', label: '越南・空運', carbon: 1.16 }, { id: '越南・海運', label: '越南・海運', carbon: 0.01 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '高麗菜', name: '高麗菜', food: 0.35, emoji: '🥬', origins: [{ id: '韓國・空運', label: '韓國・空運', carbon: 1.16 }, { id: '韓國・海運', label: '韓國・海運', carbon: 0.01 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '洋蔥', name: '洋蔥', food: 0.29, emoji: '🧅', origins: [{ id: '美國・空運', label: '美國・空運', carbon: 4.62 }, { id: '美國・海運', label: '美國・海運', carbon: 0.04 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '甜椒', name: '甜椒', food: 2.36, emoji: '🫑', origins: [{ id: '墨西哥・空運', label: '墨西哥・空運', carbon: 4.62 }, { id: '墨西哥・海運', label: '墨西哥・海運', carbon: 0.04 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '香菇', name: '香菇', food: 1.92, emoji: '🍄', origins: [{ id: '越南・空運', label: '越南・空運', carbon: 1.16 }, { id: '越南・海運', label: '越南・海運', carbon: 0.01 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '菠菜', name: '菠菜', food: 0.82, emoji: '🌿', origins: [{ id: '日本・空運', label: '日本・空運', carbon: 1.16 }, { id: '日本・海運', label: '日本・海運', carbon: 0.01 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '豌豆', name: '豌豆', food: 0.49, emoji: '🫛', origins: [{ id: '泰國・空運', label: '泰國・空運', carbon: 1.16 }, { id: '泰國・海運', label: '泰國・海運', carbon: 0.01 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP', '玻璃'] },
+      { id: '白米', name: '白米', food: 1.59, emoji: '🍚', origins: [{ id: '泰國・空運', label: '泰國・空運', carbon: 1.16 }, { id: '泰國・海運', label: '泰國・海運', carbon: 0.01 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP'] },
+      { id: '義大利麵', name: '義大利麵', food: 1.16, emoji: '🍝', origins: [{ id: '義大利・空運', label: '義大利・空運', carbon: 4.62 }, { id: '義大利・海運', label: '義大利・海運', carbon: 0.04 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP'] },
+      { id: '全麥麵包', name: '全麥麵包', food: 0.93, emoji: '🍞', origins: [{ id: '法國・空運', label: '法國・空運', carbon: 4.62 }, { id: '法國・海運', label: '法國・海運', carbon: 0.04 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP'] },
+      { id: '番茄肉醬起司披薩', name: '番茄肉醬起司披薩', food: 4.33, emoji: '🍕', origins: [{ id: '義大利・空運', label: '義大利・空運', carbon: 4.62 }, { id: '義大利・海運', label: '義大利・海運', carbon: 0.04 }, { id: '台灣・本土', label: '台灣・本土', carbon: 0.001 }], pkgs: ['PP'] }
+    ];
+
+    const ING_MAP = Object.fromEntries(INGREDIENTS.map(i => [i.id, i]));
+
+    const DISHES = {
+      appetizer: [
+        { name: '番茄香菇普切塔', ings: ['全麥麵包', '番茄', '香菇'], icon: 'bruschetta' },
+        { name: '香煎鮭魚全麥小點', ings: ['全麥麵包', '鮭魚', '洋蔥'], icon: 'bruschetta_salmon' },
+        { name: '烤甜椒香菇前菜盤', ings: ['甜椒', '香菇', '洋蔥'], icon: 'roasted_veg' },
+        { name: '培根風肥豬肉菠菜捲', ings: ['肥豬肉', '菠菜'], icon: 'bacon_roll' },
+        { name: '番茄菠菜切片披薩', ings: ['番茄肉醬起司披薩', '番茄', '菠菜'], icon: 'pizza' }
+      ],
+      soup: [
+        { name: '法式洋蔥番茄湯', ings: ['洋蔥', '番茄'], icon: 'soup_red' },
+        { name: '鄉村高麗菜番茄湯', ings: ['高麗菜', '番茄', '洋蔥'], icon: 'soup_red' },
+        { name: '義式香菇雞肉清湯', ings: ['雞肉', '香菇', '洋蔥'], icon: 'soup_clear' },
+        { name: '花椰菜洋蔥濃湯風', ings: ['花椰菜', '洋蔥', '鮭魚'], icon: 'soup_green' },
+        { name: '菠菜香菇清湯', ings: ['菠菜', '香菇', '豆芽菜'], icon: 'soup_green' }
+      ],
+      salad: [
+        { name: '炭烤甜椒番茄溫沙拉', ings: ['甜椒', '番茄', '洋蔥'], icon: 'salad' },
+        { name: '香煎雞肉花椰菜沙拉', ings: ['雞肉', '花椰菜', '番茄'], icon: 'salad' },
+        { name: '嫩煎鮭魚菠菜溫沙拉', ings: ['鮭魚', '菠菜', '豌豆'], icon: 'salad_salmon' },
+        { name: '烤花椰菜香菇溫沙拉', ings: ['花椰菜', '香菇'], icon: 'salad' },
+        { name: '油醋高麗菜脆沙拉', ings: ['高麗菜', '豆芽菜', '甜椒'], icon: 'salad' }
+      ],
+      primi: [
+        { name: '經典番茄洋蔥義大利麵', ings: ['義大利麵', '番茄', '洋蔥'], icon: 'pasta_red' },
+        { name: '香菇菠菜清炒義大利麵', ings: ['義大利麵', '香菇', '菠菜'], icon: 'pasta_green' },
+        { name: '豌豆鮭魚義式燉飯', ings: ['白米', '鮭魚', '豌豆'], icon: 'risotto' },
+        { name: '番茄牛肉義式燉飯', ings: ['白米', '牛肉', '番茄'], icon: 'risotto_red' },
+        { name: '甜椒香菇窯烤風披薩', ings: ['番茄肉醬起司披薩', '甜椒', '香菇'], icon: 'pizza' }
+      ],
+      main: [
+        { name: '香煎牛肉佐烤甜椒', ings: ['牛肉', '甜椒', '洋蔥'], icon: 'steak' },
+        { name: '番茄洋蔥燉羊肉', ings: ['羊肉', '番茄', '洋蔥'], icon: 'lamb' },
+        { name: '香煎鮭魚佐清炒菠菜', ings: ['鮭魚', '菠菜', '番茄'], icon: 'salmon_steak' },
+        { name: '香烤雞排佐花椰菜', ings: ['雞肉', '花椰菜', '甜椒'], icon: 'chicken_steak' },
+        { name: '嫩煎里肌豬排佐炒香菇', ings: ['里肌豬肉', '香菇', '豌豆'], icon: 'pork_steak' }
+      ]
+    };
+
+    const PITCH_SLIDES = [
+      {
+        badge: 'SLIDE 1 · 課程基本資料與核心素養',
+        title: '五年級綜合活動：低碳主廚的西餐',
+        subtitle: '臺北市立大學師資培育及職涯發展中心｜115-1 環境教育卡牌桌遊教案',
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white p-4 pixel-box-sm space-y-2">
+              <div class="text-xs font-black text-amber-700">設計團隊</div>
+              <p class="text-sm sm:text-base font-bold leading-relaxed">黃冠仁、陳傳恩、林恩羽、陳奕恩、朱奕帆、王耀昱</p>
+              <div class="text-xs font-black text-amber-700 pt-2">領域與連結</div>
+              <p class="text-sm font-bold">綜合活動（2節課）｜連結自然科學、數學（小數加減與圖表判讀）</p>
+            </div>
+            <div class="bg-white p-4 pixel-box-sm space-y-2">
+              <div class="text-xs font-black text-emerald-700">108 課綱核心素養</div>
+              <ul class="text-sm font-bold space-y-1">
+                <li>• <strong>A2 系統思考與解決問題</strong>（綜-E-A2）</li>
+                <li>• <strong>C1 道德實踐與公民意識</strong>（綜-E-C1）</li>
+                <li>• <strong>議題融入</strong>：環E14 能源資源利用、環E15 過度利用與耗竭</li>
+              </ul>
+            </div>
+          </div>
+          <div class="bg-[#e6d5b8] p-4 pixel-box-sm">
+            <div class="text-xs font-black text-[#1a110a] mb-2">學習表現與學習內容重點</div>
+            <div class="flex flex-wrap gap-2 text-xs sm:text-sm font-bold">
+              <span class="bg-white px-2.5 py-1 border-2 border-[#1a110a]">2b-III-1 團隊角色協作</span>
+              <span class="bg-white px-2.5 py-1 border-2 border-[#1a110a]">2c-III-1 資源分析判讀</span>
+              <span class="bg-white px-2.5 py-1 border-2 border-[#1a110a]">3d-III-1 環境友善行動</span>
+              <span class="bg-white px-2.5 py-1 border-2 border-[#1a110a]">Cd-III-2 / Cd-III-3 生態影響與執行</span>
+            </div>
+          </div>
+          <div class="pitch-note bg-amber-100 border-l-8 border-amber-500 p-3 text-xs sm:text-sm font-bold">
+            💡 說課重點：飲食是高年級最貼近的行動切入點，透過「先猜測再翻牌」引發真實的兩難衝突。
+          </div>
+        `
+      },
+      {
+        badge: 'SLIDE 2 · 四項學習目標',
+        title: '從觀察線索到行動承諾',
+        subtitle: '兼顧認知判讀、情意覺察、小組協作與生活實踐',
+        render: () => `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-white p-4 pixel-box-sm border-l-8 border-emerald-600">
+              <div class="text-lg font-black text-emerald-700 mb-1">目標 1｜碳排結構理解</div>
+              <p class="text-sm font-bold">能觀察食材卡上的產地、運輸方式與包裝形式，理解食物生產與運輸過程皆會產生碳排放。</p>
+            </div>
+            <div class="bg-white p-4 pixel-box-sm border-l-8 border-sky-600">
+              <div class="text-lg font-black text-sky-700 mb-1">目標 2｜低碳特徵歸納</div>
+              <p class="text-sm font-bold">能初步歸納低碳食材的特徵，並比較食材生產、運輸與包裝的占比差異。</p>
+            </div>
+            <div class="bg-white p-4 pixel-box-sm border-l-8 border-rose-600">
+              <div class="text-lg font-black text-rose-700 mb-1">目標 3｜兩難與情緒覺察</div>
+              <p class="text-sm font-bold">能覺察「個人飲食喜好」與「環境責任」之間的兩難與情緒變化。</p>
+            </div>
+            <div class="bg-white p-4 pixel-box-sm border-l-8 border-amber-500">
+              <div class="text-lg font-black text-amber-700 mb-1">目標 4｜溝通與替代方案</div>
+              <p class="text-sm font-bold">能與組員溝通協調完成五道菜搭配，並提出具體的低碳食材替代方案。</p>
+            </div>
+          </div>
+          <div class="pitch-note bg-amber-100 border-l-8 border-amber-500 p-3 text-xs sm:text-sm font-bold">
+            💡 說課重點：評量涵蓋口語評量、實作挑卡與小組觀察，不只考背誦碳排數字。
+          </div>
+        `
+      },
+      {
+        badge: 'SLIDE 3 · 教學研究與設計理念',
+        title: '卡牌結構與破除兩大迷思',
+        subtitle: '正面看線索（產地／運輸／包裝），背面算總排（生產＋運輸＋包裝＝kg CO₂e）',
+        render: () => `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-[#2a211c] text-white p-4 pixel-box-sm space-y-2">
+              <div class="text-amber-300 font-black text-base">🃏 卡牌設計機制</div>
+              <p class="text-sm"><strong>正面線索</strong>：產地、運輸方式與距離、包裝形式（PP 0.04 / 玻璃 1.00）。</p>
+              <p class="text-sm"><strong>背面揭曉</strong>：食材生產 + 運輸 + 包裝 = 總碳排（kg CO₂e）。</p>
+              <p class="text-xs text-emerald-300 font-bold pt-1">※ 揭曉前禁止翻面，保留推理懸疑感。</p>
+            </div>
+            <div class="bg-white p-4 pixel-box-sm space-y-2">
+              <div class="text-rose-700 font-black text-base">⚡ 打破常見迷思</div>
+              <p class="text-sm font-bold">1. 「進口一定比國產高碳排？」→ 錯！海運蔬果有時低於高碳排肉類。</p>
+              <p class="text-sm font-bold">2. 「只看運輸距離就好？」→ 錯！牛肉生產碳排（59.60）遠大於運輸。</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs sm:text-sm font-bold">
+            <div class="bg-amber-200 p-2.5 border-2 border-[#1a110a]">遊戲化學習<br><span class="text-xs font-normal">五回合推測揭曉</span></div>
+            <div class="bg-emerald-200 p-2.5 border-2 border-[#1a110a]">合作學習法<br><span class="text-xs font-normal">組內共識挑卡</span></div>
+            <div class="bg-sky-200 p-2.5 border-2 border-[#1a110a]">體驗學習圈<br><span class="text-xs font-normal">挑卡→揭曉→反思→應用</span></div>
+            <div class="bg-rose-200 p-2.5 border-2 border-[#1a110a]">ORID 焦點法<br><span class="text-xs font-normal">O / R / I / D 四層提問</span></div>
+          </div>
+          <div class="pitch-note bg-amber-100 border-l-8 border-amber-500 p-3 text-xs sm:text-sm font-bold">
+            💡 說課重點：示範「香菇」卡時，引導學生先看產地與包裝，再思考肉類與蔬食的差距。
+          </div>
+        `
+      },
+      {
+        badge: 'SLIDE 4 · 教學流程時間軸（2節課）',
+        title: '準備 → 發展（桌遊挑卡＆揭曉）→ 綜合反思',
+        subtitle: '完整對接料理清單、活動紀錄單與互動 Web App',
+        render: () => `
+          <div class="space-y-3">
+            <div class="bg-white p-3.5 pixel-box-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div><span class="bg-amber-400 px-2 py-0.5 border border-[#1a110a] font-black text-xs mr-2">壹、準備活動</span><strong>引起動機與任務宣告</strong>：西餐喜好提問、導入食物碳排。</div>
+              <span class="font-pixel-num text-sm font-bold text-emerald-700 shrink-0">5 min</span>
+            </div>
+            <div class="bg-white p-3.5 pixel-box-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div><span class="bg-emerald-500 text-white px-2 py-0.5 border border-[#1a110a] font-black text-xs mr-2">貳、發展活動 1</span><strong>規則說明與示範</strong>：香菇卡正反面、五回合順序（開胃菜→主菜）。</div>
+              <span class="font-pixel-num text-sm font-bold text-emerald-700 shrink-0">10 min</span>
+            </div>
+            <div class="bg-white p-3.5 pixel-box-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div><span class="bg-emerald-600 text-white px-2 py-0.5 border border-[#1a110a] font-black text-xs mr-2">貳、發展活動 2</span><strong>桌遊挑卡、分享與揭曉</strong>：各組依料理清單挑卡，上菜後揭曉總碳排。</div>
+              <span class="font-pixel-num text-sm font-bold text-emerald-700 shrink-0">40 min</span>
+            </div>
+            <div class="bg-white p-3.5 pixel-box-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div><span class="bg-sky-600 text-white px-2 py-0.5 border border-[#1a110a] font-black text-xs mr-2">參、綜合活動</span><strong>ORID 關鍵提問與一週行動</strong>：最高/最低菜色、意外感、替代方案承諾。</div>
+              <span class="font-pixel-num text-sm font-bold text-emerald-700 shrink-0">20m + 5m</span>
+            </div>
+          </div>
+          <div class="pitch-note bg-amber-100 border-l-8 border-amber-500 p-3 text-xs sm:text-sm font-bold">
+            💡 說課重點：活動結束後可直接切換至「3. 總複習遊戲」，用比大小與快問快答鞏固概念。
+          </div>
+        `
+      },
+      {
+        badge: 'SLIDE 5 · 料理清單對照與實作銜接',
+        title: '五回合 25 道西餐清單 × 學習單重點',
+        subtitle: '每回合勾選 1 道料理，亦可自由組合成「主廚特調料理」',
+        render: () => `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            ${ROUNDS.map(r => `
+              <div class="bg-white p-3 pixel-box-sm flex flex-col gap-1.5">
+                <div class="font-black text-sm text-amber-800 border-b-2 border-[#1a110a]/20 pb-1">${r.short}</div>
+                <ul class="text-xs font-bold space-y-1">
+                  ${DISHES[r.id].map(d => `<li>• ${d.name}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div class="text-xs sm:text-sm font-bold text-[#5a4636]">
+              紀錄單必答四題：最高/最低碳排、最意外的菜與心情、低碳食材特色、願意替換的食材。
+            </div>
+            <button onclick="switchMode('game')" class="pixel-btn bg-emerald-500 text-white font-black px-5 py-2.5 text-sm sm:text-base">
+              前往桌遊出菜活動 ▶
+            </button>
+          </div>
+        `
+      }
+    ];
+
+    function getDishSvg(iconType) {
+      const svgs = {
+        empty: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art opacity-75" viewBox="0 0 24 24"><rect x="3" y="16" width="18" height="3" fill="#ffffff"/><rect x="5" y="19" width="14" height="2" fill="#1a110a"/><rect x="4" y="11" width="16" height="5" fill="#d6cbb8"/><rect x="6" y="9" width="12" height="2" fill="#eee5d3"/><rect x="3" y="11" width="1" height="5" fill="#1a110a"/><rect x="20" y="11" width="1" height="5" fill="#1a110a"/></svg>`,
+        bruschetta: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="17" width="20" height="3" fill="#ffffff"/><rect x="4" y="20" width="16" height="1" fill="#1a110a"/><rect x="5" y="12" width="14" height="5" fill="#d49b54"/><rect x="4" y="13" width="1" height="4" fill="#8f5b24"/><rect x="19" y="13" width="1" height="4" fill="#8f5b24"/><rect x="6" y="9" width="5" height="3" fill="#e53935"/><rect x="12" y="9" width="5" height="3" fill="#e53935"/><rect x="9" y="7" width="5" height="3" fill="#8d6e63"/><rect x="11" y="6" width="2" height="1" fill="#4caf50"/></svg>`,
+        bruschetta_salmon: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="17" width="20" height="3" fill="#ffffff"/><rect x="4" y="20" width="16" height="1" fill="#1a110a"/><rect x="5" y="12" width="14" height="5" fill="#d49b54"/><rect x="6" y="8" width="12" height="4" fill="#ff7043"/><rect x="8" y="9" width="2" height="2" fill="#ffccbc"/><rect x="13" y="9" width="2" height="2" fill="#ffccbc"/><rect x="10" y="7" width="4" height="1" fill="#4caf50"/></svg>`,
+        roasted_veg: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="16" width="20" height="4" fill="#ffffff"/><rect x="4" y="20" width="16" height="1" fill="#1a110a"/><rect x="4" y="10" width="6" height="6" fill="#fb8c00"/><rect x="5" y="8" width="4" height="2" fill="#4caf50"/><rect x="11" y="9" width="5" height="7" fill="#e53935"/><rect x="16" y="11" width="4" height="5" fill="#8d6e63"/></svg>`,
+        bacon_roll: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="16" width="20" height="4" fill="#ffffff"/><rect x="4" y="20" width="16" height="1" fill="#1a110a"/><rect x="4" y="9" width="7" height="7" fill="#d32f2f"/><rect x="5" y="11" width="5" height="2" fill="#ffcdd2"/><rect x="6" y="7" width="3" height="2" fill="#388e3c"/><rect x="13" y="9" width="7" height="7" fill="#d32f2f"/><rect x="14" y="11" width="5" height="2" fill="#ffcdd2"/><rect x="15" y="7" width="3" height="2" fill="#388e3c"/></svg>`,
+        pizza: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="11" y="3" width="2" height="3" fill="#e6a23c"/><rect x="9" y="6" width="6" height="3" fill="#fdd835"/><rect x="7" y="9" width="10" height="4" fill="#fdd835"/><rect x="5" y="13" width="14" height="4" fill="#fdd835"/><rect x="3" y="17" width="18" height="3" fill="#c67d2e"/><rect x="10" y="9" width="3" height="3" fill="#d32f2f"/><rect x="7" y="13" width="3" height="3" fill="#d32f2f"/><rect x="14" y="12" width="3" height="3" fill="#4caf50"/><rect x="12" y="14" width="2" height="2" fill="#6d4c41"/></svg>`,
+        soup_red: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="8" y="3" width="1" height="4" fill="#cfd8dc"/><rect x="12" y="2" width="1" height="5" fill="#cfd8dc"/><rect x="15" y="3" width="1" height="4" fill="#cfd8dc"/><rect x="4" y="9" width="16" height="4" fill="#e53935"/><rect x="6" y="10" width="4" height="2" fill="#ff8a80"/><rect x="3" y="11" width="18" height="6" fill="#ffffff"/><rect x="6" y="17" width="12" height="3" fill="#1a110a"/></svg>`,
+        soup_green: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="8" y="3" width="1" height="4" fill="#cfd8dc"/><rect x="12" y="2" width="1" height="5" fill="#cfd8dc"/><rect x="15" y="3" width="1" height="4" fill="#cfd8dc"/><rect x="4" y="9" width="16" height="4" fill="#66bb6a"/><rect x="6" y="10" width="4" height="2" fill="#a5d6a7"/><rect x="3" y="11" width="18" height="6" fill="#ffffff"/><rect x="6" y="17" width="12" height="3" fill="#1a110a"/></svg>`,
+        soup_clear: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="8" y="3" width="1" height="4" fill="#cfd8dc"/><rect x="15" y="3" width="1" height="4" fill="#cfd8dc"/><rect x="4" y="9" width="16" height="4" fill="#ffca28"/><rect x="7" y="10" width="3" height="2" fill="#8d6e63"/><rect x="13" y="10" width="4" height="2" fill="#fff8e1"/><rect x="3" y="11" width="18" height="6" fill="#ffffff"/><rect x="6" y="17" width="12" height="3" fill="#1a110a"/></svg>`,
+        salad: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="4" y="13" width="16" height="5" fill="#ffffff"/><rect x="6" y="18" width="12" height="2" fill="#1a110a"/><rect x="4" y="8" width="16" height="5" fill="#4caf50"/><rect x="6" y="5" width="12" height="3" fill="#66bb6a"/><rect x="6" y="8" width="3" height="3" fill="#e53935"/><rect x="13" y="7" width="3" height="3" fill="#fb8c00"/><rect x="10" y="10" width="3" height="2" fill="#fdd835"/></svg>`,
+        salad_salmon: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="4" y="13" width="16" height="5" fill="#ffffff"/><rect x="6" y="18" width="12" height="2" fill="#1a110a"/><rect x="4" y="9" width="16" height="4" fill="#388e3c"/><rect x="6" y="6" width="12" height="3" fill="#4caf50"/><rect x="7" y="8" width="10" height="3" fill="#ff7043"/><rect x="9" y="8" width="2" height="3" fill="#ffccbc"/><rect x="13" y="8" width="2" height="3" fill="#ffccbc"/></svg>`,
+        pasta_red: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="15" width="20" height="4" fill="#ffffff"/><rect x="4" y="19" width="16" height="2" fill="#1a110a"/><rect x="5" y="9" width="14" height="6" fill="#fbc02d"/><rect x="7" y="6" width="10" height="3" fill="#fdd835"/><rect x="8" y="7" width="8" height="4" fill="#e53935"/><rect x="11" y="5" width="2" height="2" fill="#4caf50"/></svg>`,
+        pasta_green: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="15" width="20" height="4" fill="#ffffff"/><rect x="4" y="19" width="16" height="2" fill="#1a110a"/><rect x="5" y="9" width="14" height="6" fill="#fbc02d"/><rect x="7" y="6" width="10" height="3" fill="#fdd835"/><rect x="7" y="9" width="4" height="3" fill="#4caf50"/><rect x="13" y="8" width="4" height="3" fill="#8d6e63"/></svg>`,
+        risotto: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="4" fill="#ffffff"/><rect x="5" y="18" width="14" height="2" fill="#1a110a"/><rect x="5" y="9" width="14" height="5" fill="#fff9c4"/><rect x="8" y="6" width="8" height="3" fill="#fff9c4"/><rect x="7" y="10" width="3" height="2" fill="#4caf50"/><rect x="12" y="9" width="5" height="3" fill="#ff7043"/></svg>`,
+        risotto_red: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="4" fill="#ffffff"/><rect x="5" y="18" width="14" height="2" fill="#1a110a"/><rect x="5" y="9" width="14" height="5" fill="#ef9a9a"/><rect x="8" y="6" width="8" height="3" fill="#e57373"/><rect x="8" y="9" width="8" height="3" fill="#6d4c41"/></svg>`,
+        steak: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="16" width="20" height="4" fill="#ffffff"/><rect x="4" y="20" width="16" height="1" fill="#1a110a"/><rect x="4" y="8" width="13" height="8" fill="#6d4c41"/><rect x="6" y="6" width="9" height="2" fill="#8d6e63"/><rect x="6" y="10" width="9" height="1" fill="#4e342e"/><rect x="6" y="13" width="9" height="1" fill="#4e342e"/><rect x="17" y="11" width="3" height="5" fill="#fb8c00"/><rect x="15" y="9" width="2" height="3" fill="#e53935"/></svg>`,
+        lamb: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="16" width="20" height="4" fill="#ffffff"/><rect x="4" y="20" width="16" height="1" fill="#1a110a"/><rect x="5" y="8" width="14" height="8" fill="#c62828"/><rect x="7" y="6" width="10" height="2" fill="#d32f2f"/><rect x="7" y="10" width="5" height="4" fill="#795548"/><rect x="13" y="11" width="4" height="3" fill="#e1bee7"/></svg>`,
+        salmon_steak: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="16" width="20" height="4" fill="#ffffff"/><rect x="4" y="20" width="16" height="1" fill="#1a110a"/><rect x="4" y="8" width="13" height="8" fill="#ff7043"/><rect x="6" y="9" width="2" height="6" fill="#ffccbc"/><rect x="11" y="9" width="2" height="6" fill="#ffccbc"/><rect x="15" y="12" width="5" height="4" fill="#388e3c"/></svg>`,
+        chicken_steak: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="16" width="20" height="4" fill="#ffffff"/><rect x="4" y="20" width="16" height="1" fill="#1a110a"/><rect x="4" y="8" width="12" height="8" fill="#e6a23c"/><rect x="6" y="6" width="8" height="2" fill="#f5c06b"/><rect x="16" y="9" width="4" height="4" fill="#4caf50"/><rect x="17" y="13" width="2" height="3" fill="#81c784"/></svg>`,
+        pork_steak: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="16" width="20" height="4" fill="#ffffff"/><rect x="4" y="20" width="16" height="1" fill="#1a110a"/><rect x="4" y="8" width="12" height="8" fill="#a1887f"/><rect x="5" y="11" width="10" height="2" fill="#bcaaa4"/><rect x="16" y="11" width="4" height="5" fill="#6d4c41"/><rect x="17" y="8" width="2" height="3" fill="#8d6e63"/></svg>`,
+        custom: `<svg class="w-24 h-24 sm:w-28 sm:h-28 pixel-art" viewBox="0 0 24 24"><rect x="2" y="16" width="20" height="4" fill="#ffffff"/><rect x="4" y="20" width="16" height="1" fill="#1a110a"/><rect x="5" y="11" width="14" height="5" fill="#b0bec5"/><rect x="7" y="7" width="10" height="4" fill="#cfd8dc"/><rect x="11" y="5" width="2" height="2" fill="#f5a623"/></svg>`
+      };
+      return svgs[iconType] || svgs.custom;
+    }
+
+    // ==========================================
+    // 3. 狀態與儲存
+    // ==========================================
+    const defaultState = () => ({
+      mode: 'pitch',
+      pitchIndex: 0,
+      showPitchNotes: true,
+      currentRound: 'appetizer',
+      teams: [
+        { id: 0, name: '第 1 組', color: '#d94136', lightBg: '#fdecea' },
+        { id: 1, name: '第 2 組', color: '#2e67c2', lightBg: '#e8f0fc' },
+        { id: 2, name: '第 3 組', color: '#388e3c', lightBg: '#eaf5eb' }
+      ],
+      selections: { 0: {}, 1: {}, 2: {} },
+      orid: { o: '', r: '', i: '', d: '' },
+      arcade: {
+        game: 'duel',
+        score: 0,
+        combo: 0,
+        duelRound: 1,
+        duelMax: 6,
+        duelCorrect: 0,
+        duelPair: null,
+        duelRevealed: false,
+        duelFeedback: '',
+        quizOrder: [],
+        quizWrongIds: [],
+        quizPracticeWrongOnly: false,
+        quizIndex: 0,
+        quizCorrect: 0,
+        quizAnswered: false,
+        quizSelected: null,
+        quizFinished: false
+      }
+    });
+
+    let state = defaultState();
+    let modalState = { teamId: null, filter: 'all', tempItems: [] };
+    let rankingRevealed = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        state = { ...defaultState(), ...parsed };
+        state.arcade = { ...defaultState().arcade, ...(parsed.arcade || {}) };
+        state.orid = { ...defaultState().orid, ...(parsed.orid || {}) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function resetAllStorage() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      SFX.cancel();
+      renderAll();
+      showToast('已重置所有說課、桌遊與遊戲紀錄');
+    }
+
+    function fmt(num) {
+      return Number(num.toFixed(3)).toString();
+    }
+
+    function calculateCarbon(items) {
+      if (!items || items.length === 0) return { food: 0, transport: 0, pkg: 0, total: 0 };
+      let food = 0, transport = 0, pkg = 0;
+      items.forEach(item => {
+        const ing = ING_MAP[item.id];
+        if (!ing) return;
+        food += ing.food;
+        const orig = ing.origins.find(o => o.id === item.originId) || ing.origins[0];
+        transport += orig ? orig.carbon : 0;
+        pkg += PACKAGING_CARBON[item.pkg] || 0;
+      });
+      return {
+        food: Number(food.toFixed(3)),
+        transport: Number(transport.toFixed(3)),
+        pkg: Number(pkg.toFixed(3)),
+        total: Number((food + transport + pkg).toFixed(3))
+      };
+    }
+
+    function matchDish(roundId, items) {
+      if (!items || items.length === 0) return null;
+      const selectedIds = items.map(i => i.id).sort();
+      const list = DISHES[roundId] || [];
+      for (const dish of list) {
+        const target = [...dish.ings].sort();
+        if (target.length === selectedIds.length && target.every((v, idx) => v === selectedIds[idx])) {
+          return { name: dish.name, icon: dish.icon, isMatched: true };
+        }
+      }
+      return { name: '主廚特調料理', icon: 'custom', isMatched: false };
+    }
+
+    // ==========================================
+    // 4. 模式切換與說課簡報
+    // ==========================================
+    function switchMode(mode) {
+      state.mode = mode;
+      SFX.click();
+      saveState();
+      renderAll();
+    }
+
+    function renderModeTabs() {
+      ['pitch', 'game', 'arcade'].forEach(m => {
+        const btn = document.getElementById(`modeBtn-${m}`);
+        const active = state.mode === m;
+        btn.className = `pixel-btn py-2.5 px-2 sm:px-4 text-xs sm:text-base font-black flex items-center justify-center gap-1.5 ${
+          active ? 'bg-amber-400 text-[#1a110a] pixel-btn-active' : 'bg-[#e6d5b8] text-[#5a4636]'
+        }`;
+      });
+    }
+
+    function renderPitch() {
+      const idx = Math.max(0, Math.min(PITCH_SLIDES.length - 1, state.pitchIndex));
+      state.pitchIndex = idx;
+      const slide = PITCH_SLIDES[idx];
+
+      document.getElementById('pitchStage').classList.toggle('pitch-notes-hidden', !state.showPitchNotes);
+      document.getElementById('btnToggleNotes').textContent = state.showPitchNotes ? '💡 重點提示：開' : '💡 重點提示：關';
+      document.getElementById('pitchSlideCounter').textContent = `SLIDE ${idx + 1} / ${PITCH_SLIDES.length}`;
+
+      document.getElementById('pitchSlideContent').innerHTML = `
+        <div class="space-y-1">
+          <span class="inline-block bg-[#2a211c] text-amber-300 px-3 py-1 text-xs font-black border-2 border-[#1a110a]">${slide.badge}</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-[#1a110a] pt-1">${slide.title}</h2>
+          <p class="text-sm sm:text-base font-bold text-[#5a4636]">${slide.subtitle}</p>
+        </div>
+        ${slide.render()}
+      `;
+
+      document.getElementById('pitchDots').innerHTML = PITCH_SLIDES.map((s, i) => `
+        <button onclick="goSlide(${i})" class="pixel-btn px-3 py-1 text-xs font-black ${i === idx ? 'bg-amber-400 text-[#1a110a] pixel-btn-active' : 'bg-white text-[#5a4636]'}">
+          ${i + 1}
+        </button>
+      `).join('');
+    }
+
+    function goSlide(i) {
+      state.pitchIndex = i;
+      SFX.beep();
+      saveState();
+      renderPitch();
+    }
+
+    function prevSlide() {
+      goSlide((state.pitchIndex - 1 + PITCH_SLIDES.length) % PITCH_SLIDES.length);
+    }
+
+    function nextSlide() {
+      goSlide((state.pitchIndex + 1) % PITCH_SLIDES.length);
+    }
+
+    function togglePitchNotes() {
+      state.showPitchNotes = !state.showPitchNotes;
+      SFX.beep();
+      saveState();
+      renderPitch();
+    }
+
+    function toggleFullscreenPitch() {
+      const el = document.getElementById('pitchStage');
+      if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+
+    // ==========================================
+    // 5. 桌遊活動渲染與互動
+    // ==========================================
+    function renderGame() {
+      document.getElementById('roundTabs').innerHTML = ROUNDS.map(r => {
+        const active = state.currentRound === r.id;
+        return `
+          <button onclick="switchRound('${r.id}')"
+            class="pixel-btn py-2 px-1 sm:px-3 text-xs sm:text-base font-bold text-center truncate
+            ${active ? 'bg-amber-400 text-[#1a110a] pixel-btn-active' : 'bg-[#e6d5b8] text-[#5a4636] hover:bg-amber-100'}">
+            ${r.short}
+          </button>
+        `;
+      }).join('');
+
+      const roundObj = ROUNDS.find(r => r.id === state.currentRound);
+      document.getElementById('teamsContainer').innerHTML = state.teams.map(team => {
+        const record = state.selections[team.id][state.currentRound];
+        const hasDish = record && record.items && record.items.length > 0;
+        const dish = hasDish ? matchDish(state.currentRound, record.items) : null;
+        const carbon = hasDish ? calculateCarbon(record.items) : null;
+        const isRevealed = record && record.revealed;
+
+        const roundDots = ROUNDS.map(r => {
+          const done = state.selections[team.id][r.id]?.items?.length > 0;
+          const isCurr = r.id === state.currentRound;
+          return `<span title="${r.name}" class="inline-block w-3.5 h-3.5 border-2 border-[#1a110a] ${done ? 'bg-emerald-500' : 'bg-stone-300'} ${isCurr ? 'ring-2 ring-amber-400' : ''}"></span>`;
+        }).join('');
+
+        const tagsHtml = hasDish ? record.items.map(item => {
+          const ing = ING_MAP[item.id];
+          return `
+            <div class="bg-white border-2 border-[#1a110a] px-2 py-1 text-xs flex flex-wrap items-center gap-1 leading-tight">
+              <span class="font-bold">${ing.emoji} ${ing.name}</span>
+              <span class="text-stone-500">｜</span>
+              <span class="text-blue-800 font-bold">${item.originId}</span>
+              <span class="text-stone-500">｜</span>
+              <span class="text-amber-800 font-bold">${item.pkg}</span>
+            </div>
+          `;
+        }).join('') : '';
+
+        return `
+          <section class="pixel-box flex flex-col overflow-hidden">
+            <div style="background-color: ${team.color};" class="px-4 py-2.5 border-b-4 border-[#1a110a] flex items-center justify-between text-white">
+              <div id="team-name-${team.id}" onclick="editTeamName(${team.id})" class="text-xl sm:text-2xl font-black cursor-pointer hover:underline tracking-wider" title="點擊修改組名">
+                ${team.name}
+              </div>
+              <div class="flex items-center gap-1.5" title="5回合進度">${roundDots}</div>
+            </div>
+
+            <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-3" style="background-color: ${team.lightBg};">
+              ${!hasDish ? `
+                <div class="flex-1 flex flex-col items-center justify-center py-6 gap-3">
+                  <div class="animate-float">${getDishSvg('empty')}</div>
+                  <div class="text-stone-500 font-bold text-base sm:text-lg">${roundObj.name} 尚未出菜</div>
+                  <button onclick="openIngredientModal(${team.id})" class="pixel-btn mt-1 bg-amber-400 hover:bg-amber-300 text-[#1a110a] font-black px-6 py-2.5 text-lg">
+                    [ 選食材 ]
+                  </button>
+                </div>
+              ` : `
+                <div class="flex flex-col items-center gap-2">
+                  <div class="bg-white pixel-box-sm p-2 w-full flex flex-col items-center justify-center relative">
+                    ${!dish.isMatched ? `<span class="absolute top-1.5 right-1.5 bg-purple-600 text-white text-[11px] font-bold px-1.5 py-0.5 border border-[#1a110a]">特調</span>` : ''}
+                    <div>${getDishSvg(dish.icon)}</div>
+                    <h3 class="text-lg sm:text-xl font-black text-center text-[#1a110a] mt-1 leading-snug">${dish.name}</h3>
+                  </div>
+                  <div class="w-full flex flex-col gap-1.5 mt-1">${tagsHtml}</div>
+                </div>
+                <div class="flex justify-end pt-1">
+                  <button onclick="openIngredientModal(${team.id})" class="pixel-btn bg-stone-100 hover:bg-white text-[#1a110a] font-bold px-4 py-1.5 text-sm">
+                    ✎ 修改
+                  </button>
+                </div>
+              `}
+            </div>
+
+            <div class="border-t-4 border-[#1a110a] p-3 bg-[#2a211c] text-white">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs text-amber-300 font-bold mb-0.5">本回合碳排放</div>
+                  ${!hasDish ? `<div class="font-pixel-num text-xl text-stone-500">--- kg CO₂e</div>`
+                    : !isRevealed ? `<div class="font-pixel-num text-xl sm:text-2xl text-stone-300 tracking-wider">??? kg CO₂e</div>`
+                    : `<div class="font-pixel-num text-2xl sm:text-3xl font-bold text-amber-300 leading-none">${fmt(carbon.total)} <span class="text-xs sm:text-sm text-amber-100 font-sans">kg CO₂e</span></div>`}
+                </div>
+                ${hasDish ? `
+                  <button onclick="toggleTeamCarbon(${team.id})" class="pixel-btn shrink-0 px-3 py-2 text-sm font-bold ${isRevealed ? 'bg-stone-300 text-[#1a110a]' : 'bg-amber-400 text-[#1a110a]'}">
+                    ${isRevealed ? '隱藏' : '顯示'}
+                  </button>
+                ` : ''}
+              </div>
+              ${hasDish && isRevealed ? `
+                <div class="grid grid-cols-3 gap-1.5 mt-2.5 pt-2 border-t-2 border-white/20 text-center text-xs">
+                  <div class="bg-[#1a110a] py-1 px-1 border border-stone-600"><div class="text-stone-400">食材</div><div class="font-pixel-num text-emerald-300 font-bold">${fmt(carbon.food)}</div></div>
+                  <div class="bg-[#1a110a] py-1 px-1 border border-stone-600"><div class="text-stone-400">運輸</div><div class="font-pixel-num text-sky-300 font-bold">${fmt(carbon.transport)}</div></div>
+                  <div class="bg-[#1a110a] py-1 px-1 border border-stone-600"><div class="text-stone-400">包裝</div><div class="font-pixel-num text-orange-300 font-bold">${fmt(carbon.pkg)}</div></div>
+                </div>
+              ` : ''}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      updateToggleAllButton();
+    }
+
+    function switchRound(roundId) {
+      state.currentRound = roundId;
+      SFX.click();
+      saveState();
+      renderGame();
+    }
+
+    function editTeamName(teamId) {
+      const team = state.teams[teamId];
+      const el = document.getElementById(`team-name-${teamId}`);
+      if (!el) return;
+      el.innerHTML = `<input id="team-input-${teamId}" type="text" value="${team.name}" maxlength="10"
+        class="bg-white text-[#1a110a] px-2 py-0.5 border-2 border-[#1a110a] w-28 sm:w-36 text-base font-bold focus:outline-none"
+        onblur="saveTeamName(${teamId})" onkeydown="if(event.key==='Enter') saveTeamName(${teamId})">`;
+      const input = document.getElementById(`team-input-${teamId}`);
+      input.focus();
+      input.select();
+    }
+
+    function saveTeamName(teamId) {
+      const input = document.getElementById(`team-input-${teamId}`);
+      if (!input) return;
+      const val = input.value.trim();
+      if (val) state.teams[teamId].name = val;
+      saveState();
+      renderGame();
+    }
+
+    function toggleTeamCarbon(teamId) {
+      const record = state.selections[teamId][state.currentRound];
+      if (!record) return;
+      record.revealed = !record.revealed;
+      if (record.revealed) SFX.reveal();
+      else SFX.cancel();
+      saveState();
+      renderGame();
+    }
+
+    function toggleAllCarbon() {
+      const round = state.currentRound;
+      const activeTeams = state.teams.filter(t => state.selections[t.id][round]?.items?.length > 0);
+      if (activeTeams.length === 0) {
+        showToast('本回合尚無組別出菜');
+        return;
+      }
+      const allRevealed = activeTeams.every(t => state.selections[t.id][round].revealed);
+      activeTeams.forEach(t => { state.selections[t.id][round].revealed = !allRevealed; });
+      if (!allRevealed) SFX.reveal();
+      else SFX.cancel();
+      saveState();
+      renderGame();
+    }
+
+    function updateToggleAllButton() {
+      const round = state.currentRound;
+      const activeTeams = state.teams.filter(t => state.selections[t.id][round]?.items?.length > 0);
+      const allRevealed = activeTeams.length > 0 && activeTeams.every(t => state.selections[t.id][round].revealed);
+      document.getElementById('toggleAllIcon').textContent = allRevealed ? '🙈' : '👁️';
+      document.getElementById('toggleAllText').textContent = allRevealed ? '全部隱藏' : '全部顯示';
+    }
+
+    // ==========================================
+    // 6. 選食材彈窗 & 總排行 & ORID
+    // ==========================================
+    function openIngredientModal(teamId) {
+      SFX.click();
+      modalState.teamId = teamId;
+      modalState.filter = 'all';
+      const existing = state.selections[teamId][state.currentRound];
+      modalState.tempItems = existing ? JSON.parse(JSON.stringify(existing.items)) : [];
+
+      const team = state.teams[teamId];
+      const round = ROUNDS.find(r => r.id === state.currentRound);
+      document.getElementById('modalHeader').style.backgroundColor = team.color;
+      document.getElementById('modalTitle').textContent = `${team.name} — ${round.name}`;
+      document.getElementById('ingredientModal').classList.remove('hidden');
+      renderModalContent();
+    }
+
+    function closeIngredientModal() {
+      SFX.cancel();
+      document.getElementById('ingredientModal').classList.add('hidden');
+    }
+
+    function setIngredientFilter(mode) {
+      SFX.beep();
+      modalState.filter = mode;
+      renderModalContent();
+    }
+
+    function getRoundIngredientSet() {
+      const set = new Set();
+      (DISHES[state.currentRound] || []).forEach(d => d.ings.forEach(i => set.add(i)));
+      return set;
+    }
+
+    function toggleIngredientItem(ingId) {
+      const idx = modalState.tempItems.findIndex(i => i.id === ingId);
+      if (idx >= 0) {
+        modalState.tempItems.splice(idx, 1);
+        SFX.cancel();
+      } else {
+        const ing = ING_MAP[ingId];
+        modalState.tempItems.push({ id: ingId, originId: ing.origins[ing.origins.length - 1].id, pkg: ing.pkgs[0] });
+        SFX.beep();
+      }
+      renderModalContent();
+    }
+
+    function setItemOrigin(ingId, originId) {
+      const item = modalState.tempItems.find(i => i.id === ingId);
+      if (item) { item.originId = originId; SFX.beep(); renderModalConfigList(); }
+    }
+
+    function setItemPkg(ingId, pkg) {
+      const item = modalState.tempItems.find(i => i.id === ingId);
+      if (item) { item.pkg = pkg; SFX.beep(); renderModalConfigList(); }
+    }
+
+    function clearCurrentSelection() {
+      modalState.tempItems = [];
+      SFX.cancel();
+      renderModalContent();
+    }
+
+    function renderModalContent() {
+      const allBtn = document.getElementById('filterAllBtn');
+      const roundBtn = document.getElementById('filterRoundBtn');
+      allBtn.className = `pixel-btn px-3 py-1 text-sm font-bold ${modalState.filter === 'all' ? 'bg-amber-400 text-[#1a110a] pixel-btn-active' : 'bg-stone-100 text-[#1a110a]'}`;
+      roundBtn.className = `pixel-btn px-3 py-1 text-sm font-bold ${modalState.filter === 'round' ? 'bg-amber-400 text-[#1a110a] pixel-btn-active' : 'bg-stone-100 text-[#1a110a]'}`;
+
+      const previewEl = document.getElementById('modalDishPreview');
+      if (modalState.tempItems.length === 0) {
+        previewEl.innerHTML = `<span class="text-stone-500">已選 0 項食材</span>`;
+      } else {
+        const match = matchDish(state.currentRound, modalState.tempItems);
+        previewEl.innerHTML = `<span class="text-stone-600">已選 ${modalState.tempItems.length} 項 →</span><span class="${match.isMatched ? 'text-emerald-700' : 'text-purple-700'} font-black">${match.name}</span>`;
+      }
+
+      const roundSet = getRoundIngredientSet();
+      const list = modalState.filter === 'round' ? INGREDIENTS.filter(i => roundSet.has(i.id)) : INGREDIENTS;
+      document.getElementById('ingredientGrid').innerHTML = list.map(ing => {
+        const selected = modalState.tempItems.some(t => t.id === ing.id);
+        const inRound = roundSet.has(ing.id);
+        return `
+          <button onclick="toggleIngredientItem('${ing.id}')"
+            class="pixel-btn p-2 flex flex-col items-center justify-center gap-1 text-center min-h-[68px]
+            ${selected ? 'bg-emerald-500 text-white pixel-btn-active' : 'bg-white text-[#1a110a] hover:bg-amber-50'}
+            ${!selected && inRound && modalState.filter === 'all' ? 'ring-2 ring-amber-400' : ''}">
+            <span class="text-2xl leading-none">${ing.emoji}</span>
+            <span class="text-xs sm:text-sm font-bold leading-tight">${ing.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      renderModalConfigList();
+    }
+
+    function renderModalConfigList() {
+      const section = document.getElementById('selectedConfigSection');
+      const listEl = document.getElementById('selectedConfigList');
+      if (modalState.tempItems.length === 0) {
+        section.classList.add('hidden');
+        listEl.innerHTML = '';
+        return;
+      }
+      section.classList.remove('hidden');
+      listEl.innerHTML = modalState.tempItems.map(item => {
+        const ing = ING_MAP[item.id];
+        return `
+          <div class="bg-white pixel-box-sm p-2.5 sm:p-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="font-black text-base flex items-center gap-1.5"><span class="text-xl">${ing.emoji}</span><span>${ing.name}</span></div>
+              <button onclick="toggleIngredientItem('${item.id}')" class="text-xs font-bold text-red-600 hover:underline px-2 py-0.5">移除</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold text-stone-500">產地・運送：</span>
+                ${ing.origins.map(o => `<button onclick="setItemOrigin('${item.id}', '${o.id}')" class="pixel-btn px-2.5 py-1 text-xs sm:text-sm font-bold ${item.originId === o.id ? 'bg-blue-600 text-white pixel-btn-active' : 'bg-stone-100 text-[#1a110a]'}">${o.label}</button>`).join('')}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs font-bold text-stone-500">包裝：</span>
+                ${ing.pkgs.map(p => `<button onclick="setItemPkg('${item.id}', '${p}')" class="pixel-btn px-2.5 py-1 text-xs sm:text-sm font-bold ${item.pkg === p ? 'bg-amber-500 text-[#1a110a] pixel-btn-active' : 'bg-stone-100 text-[#1a110a]'}">${p}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function confirmServe() {
+      if (modalState.tempItems.length === 0) {
+        showToast('請至少選擇 1 種食材！');
+        return;
+      }
+      state.selections[modalState.teamId][state.currentRound] = {
+        items: JSON.parse(JSON.stringify(modalState.tempItems)),
+        revealed: false
+      };
+      SFX.serve();
+      saveState();
+      document.getElementById('ingredientModal').classList.add('hidden');
+      renderGame();
+      showToast('上菜成功！');
+    }
+
+    function openRankingModal() {
+      SFX.click();
+      rankingRevealed = false;
+      document.getElementById('rankingModal').classList.remove('hidden');
+      renderRankingContent();
+    }
+
+    function closeRankingModal() {
+      SFX.cancel();
+      document.getElementById('rankingModal').classList.add('hidden');
+    }
+
+    function toggleRankingReveal() {
+      rankingRevealed = !rankingRevealed;
+      if (rankingRevealed) SFX.reveal();
+      else SFX.cancel();
+      renderRankingContent();
+    }
+
+    function renderRankingContent() {
+      document.getElementById('btnRevealRanking').textContent = rankingRevealed ? '🙈 隱藏數值' : '👁️ 揭曉數值';
+      const stats = state.teams.map(team => {
+        let total = 0, completed = 0;
+        const roundSummary = ROUNDS.map(r => {
+          const rec = state.selections[team.id][r.id];
+          if (rec && rec.items?.length > 0) {
+            completed++;
+            const c = calculateCarbon(rec.items);
+            total += c.total;
+            const dish = matchDish(r.id, rec.items);
+            return { roundName: r.name, dishName: dish.name, carbon: c.total };
+          }
+          return { roundName: r.name, dishName: '未上菜', carbon: null };
+        });
+        return { team, total: Number(total.toFixed(3)), completed, roundSummary };
+      });
+
+      const sorted = rankingRevealed
+        ? [...stats].sort((a, b) => (a.completed === 0 ? 1 : b.completed === 0 ? -1 : a.total - b.total))
+        : stats;
+
+      document.getElementById('rankingContent').innerHTML = sorted.map((s, idx) => {
+        const medal = rankingRevealed && s.completed > 0 ? (idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉') : '🍽️';
+        return `
+          <div class="bg-white pixel-box-sm overflow-hidden">
+            <div style="background-color: ${s.team.color};" class="px-4 py-2 text-white flex items-center justify-between border-b-2 border-[#1a110a]">
+              <div class="text-lg sm:text-xl font-black flex items-center gap-2">
+                <span>${medal}</span><span>${s.team.name}</span>
+                <span class="text-xs bg-black/25 px-2 py-0.5">已完成 ${s.completed}/5 回合</span>
+              </div>
+              <div class="font-pixel-num text-xl sm:text-2xl font-bold">${rankingRevealed ? `${fmt(s.total)} kg` : '??? kg'}</div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-[#1a110a]/20">
+              ${s.roundSummary.map(rs => `
+                <div class="p-2 text-center">
+                  <div class="text-xs font-bold text-stone-500">${rs.roundName}</div>
+                  <div class="text-xs font-bold text-[#1a110a] truncate mt-0.5" title="${rs.dishName}">${rs.dishName}</div>
+                  <div class="font-pixel-num text-xs font-bold mt-1 ${rs.carbon !== null ? 'text-emerald-700' : 'text-stone-400'}">${rs.carbon === null ? '---' : rankingRevealed ? fmt(rs.carbon) : '???'}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openOridDrawer() {
+      SFX.click();
+      document.getElementById('orid-o').value = state.orid.o || '';
+      document.getElementById('orid-r').value = state.orid.r || '';
+      document.getElementById('orid-i').value = state.orid.i || '';
+      document.getElementById('orid-d').value = state.orid.d || '';
+      document.getElementById('oridModal').classList.remove('hidden');
+    }
+
+    function closeOridDrawer() {
+      SFX.cancel();
+      document.getElementById('oridModal').classList.add('hidden');
+    }
+
+    function saveOridField(key, val) {
+      state.orid[key] = val;
+      saveState();
+    }
+
+    function autoFillOridFromGame() {
+      const lines = [];
+      state.teams.forEach(team => {
+        const entries = [];
+        ROUNDS.forEach(r => {
+          const rec = state.selections[team.id][r.id];
+          if (rec?.items?.length) {
+            const c = calculateCarbon(rec.items);
+            const dish = matchDish(r.id, rec.items);
+            entries.push({ label: `${r.name}「${dish.name}」`, total: c.total });
+          }
+        });
+        if (entries.length) {
+          entries.sort((a, b) => a.total - b.total);
+          const min = entries[0], max = entries[entries.length - 1];
+          lines.push(`${team.name}：最低 ${min.label}（${fmt(min.total)} kg）／最高 ${max.label}（${fmt(max.total)} kg）`);
+        }
+      });
+      if (!lines.length) { showToast('請先在桌遊活動中出菜'); return; }
+      state.orid.o = lines.join('\n');
+      document.getElementById('orid-o').value = state.orid.o;
+      saveState();
+      SFX.reveal();
+      showToast('已帶入各組最高／最低碳排');
+    }
+
+    function buildOridText() {
+      return [
+        '【低碳主廚的西餐】ORID 反思紀錄',
+        `O（客觀事實）：${state.orid.o || '（未填寫）'}`,
+        `R（情緒感受）：${state.orid.r || '（未填寫）'}`,
+        `I（詮釋歸納）：${state.orid.i || '（未填寫）'}`,
+        `D（行動決定）：${state.orid.d || '（未填寫）'}`
+      ].join('\n\n');
+    }
+
+    function copyOridSummary() {
+      const txt = buildOridText();
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      SFX.beep();
+      showToast('已複製 ORID 摘要');
+    }
+
+    function exportOridTxt() {
+      const blob = new Blob([buildOridText()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '低碳主廚的西餐_ORID紀錄.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+      SFX.beep();
+      showToast('已下載 ORID 紀錄');
+    }
+
+    // ==========================================
+    // 7. 總複習遊戲 (小朋友視角)
+    // ==========================================
+    const QUIZ_BANK = [
+      { id: 'q1', tag: '碳排組成', q: '算食物的總碳排時，要把哪三件事加起來呢？', opts: ['菜名好不好聽＋盤子大小', '食材本體＋運輸方式＋包裝材質', '價格＋分量＋顏色', '只算有沒有加鹽'], ans: 1, exp: '每份食物的碳足跡都包含「食材本體＋運輸方式＋包裝材質」喔！' },
+      { id: 'q2', tag: '肉類與蔬食', q: '下面哪一種食材的「本體碳排」通常是最高的？', opts: ['高麗菜', '雞肉', '牛肉', '全麥麵包'], ans: 2, exp: '牛這類反芻動物吃草、消化時會產生較多溫室氣體，本體碳排比蔬菜高很多。' },
+      { id: 'q3', tag: '破除迷思', q: '同學說：「只要是進口的食物，碳排一定比台灣本土高！」你怎麼看？', opts: ['不一定，還要看是肉還是菜、怎麼運', '完全對，國外食物都算雙倍', '對，飛機跟船都一樣高', '錯，進口食物沒有碳排'], ans: 0, exp: '不能只看「有沒有進口」，食材種類與運輸方式都會影響碳排。' },
+      { id: 'q4', tag: '包裝材質', q: '同一種食材裝在不同盒子裡，哪一種包裝的碳排比較高？', opts: ['PP 塑膠盒（0.04）', '玻璃罐／玻璃瓶（1.00）', '兩者完全一樣', '薄塑膠袋最高'], ans: 1, exp: '玻璃比較重、燒製也更耗能，所以這組卡牌裡玻璃包裝（1.00）比 PP（0.04）高。' },
+      { id: 'q5', tag: '運輸方式', q: '如果食物要從國外運來台灣，哪一種方式通常碳排最高？', opts: ['空運（搭飛機）', '海運（搭貨輪）', '用走的', '都一樣低'], ans: 0, exp: '空運速度最快，但單位碳排也最高；海運通常比空運省碳不少。' },
+      { id: 'q6', tag: '低碳替換', q: '想吃「番茄牛肉義式燉飯」又想減碳，哪一種做法最有效？', opts: ['把盤子換成大的', '改成香菇、菠菜等蔬食搭配', '用玻璃罐裝飯', '只喝飲料不吃飯'], ans: 1, exp: '把高碳排的牛肉換成香菇或蔬菜，是最有感的減碳方法！' },
+      { id: 'q7', tag: '低碳蔬菜', q: '下面哪一組蔬菜，在卡牌裡算是比較低碳的小尖兵？', opts: ['洋蔥、高麗菜', '牛肉、羊肉', '肥豬肉、里肌豬肉', '鮭魚、牛肉'], ans: 0, exp: '洋蔥跟高麗菜的生產碳排都滿低的，很適合拿來做低碳料理。' },
+      { id: 'q8', tag: '海鮮比一比', q: '下列哪一道菜，通常比「香煎牛肉佐烤甜椒」更低碳？', opts: ['香烤雞排佐花椰菜', '番茄洋蔥燉羊肉', '雙份牛肉漢堡排', '全肉拼盤'], ans: 0, exp: '雞肉的生產碳排比牛、羊低很多，搭配花椰菜能讓整道菜輕盈不少。' },
+      { id: 'q9', tag: '情緒與選擇', q: '為了減碳只好少點一道想吃的肉肉料理，心裡覺得有點可惜，怎麼辦？', opts: ['很正常，可以跟家人討論折衷或改天吃', '代表不能做環保', '只能生氣', '完全不用理會'], ans: 0, exp: '在「想吃」與「愛地球」之間猶豫很正常，找折衷或替代方案就能兼顧。' },
+      { id: 'q10', tag: '生活行動', q: '這週想當「小小綠廚神」，哪一個行動最容易做到？', opts: ['挑一餐試試看蔬食或少肉替代餐', '以後都不吃早餐', '只買最貴的進口貨', '把垃圾隨手丟'], ans: 0, exp: '從一餐、一個食材替換開始，慢慢養成友善地球的飲食習慣！' }
+    ];
+
+    function buildShuffledQuizOrder(wrongIds = []) {
+      const pool = wrongIds.length > 0 ? QUIZ_BANK.filter(q => wrongIds.includes(q.id)) : [...QUIZ_BANK];
+      const ids = pool.map(q => q.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      return ids;
+    }
+
+    function ensureArcadeInitialized() {
+      const a = state.arcade;
+      if (!a.duelPair) generateDuelPair();
+      if (!Array.isArray(a.quizOrder) || a.quizOrder.length === 0) a.quizOrder = buildShuffledQuizOrder();
+      if (!Array.isArray(a.quizWrongIds)) a.quizWrongIds = [];
+    }
+
+    function switchArcadeGame(game) {
+      state.arcade.game = game;
+      ensureArcadeInitialized();
+      SFX.click();
+      saveState();
+      renderArcade();
+    }
+
+    function generateDuelPair() {
+      const roundKeys = Object.keys(DISHES);
+      const rKey = roundKeys[Math.floor(Math.random() * roundKeys.length)];
+      const list = DISHES[rKey];
+      const idxA = Math.floor(Math.random() * list.length);
+      let idxB = Math.floor(Math.random() * list.length);
+      if (idxB === idxA) idxB = (idxA + 1) % list.length;
+
+      const buildSide = (dish) => {
+        const items = dish.ings.map(id => {
+          const ing = ING_MAP[id];
+          const orig = ing.origins[Math.floor(Math.random() * ing.origins.length)];
+          const pkg = ing.pkgs[Math.floor(Math.random() * ing.pkgs.length)];
+          return { id, originId: orig.id, pkg };
+        });
+        return { dish, items, carbon: calculateCarbon(items) };
+      };
+
+      state.arcade.duelPair = {
+        roundName: ROUNDS.find(r => r.id === rKey).name,
+        a: buildSide(list[idxA]),
+        b: buildSide(list[idxB])
+      };
+      state.arcade.duelRevealed = false;
+      state.arcade.duelFeedback = '';
+    }
+
+    function renderArcade() {
+      ensureArcadeInitialized();
+      const g = state.arcade.game;
+      document.getElementById('arcadeTab-duel').className = `pixel-btn px-4 py-2 text-sm sm:text-base font-black ${g === 'duel' ? 'bg-amber-400 text-[#1a110a] pixel-btn-active' : 'bg-[#e6d5b8] text-[#5a4636]'}`;
+      document.getElementById('arcadeTab-quiz').className = `pixel-btn px-4 py-2 text-sm sm:text-base font-black ${g === 'quiz' ? 'bg-amber-400 text-[#1a110a] pixel-btn-active' : 'bg-[#e6d5b8] text-[#5a4636]'}`;
+      document.getElementById('arcadeScore').textContent = state.arcade.score;
+      document.getElementById('arcadeCombo').textContent = state.arcade.combo;
+
+      if (g === 'duel') renderDuelGame();
+      else renderQuizGame();
+    }
+
+    function renderDuelGame() {
+      const a = state.arcade;
+      if (a.duelRound > a.duelMax) {
+        renderArcadeSummary('碳排比大小大挑戰', a.duelCorrect, a.duelMax, Math.round((a.duelCorrect / a.duelMax) * 100), false);
+        return;
+      }
+
+      const { roundName, a: left, b: right } = a.duelPair;
+      const renderSideCard = (side, key) => `
+        <div class="bg-white p-4 pixel-box-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-xs font-black text-amber-700">${roundName}</div>
+            <div class="flex items-center gap-3 mt-1">
+              <div class="w-20 h-20 shrink-0 flex items-center justify-center bg-[#faf6ee] border-2 border-[#1a110a]">${getDishSvg(side.dish.icon)}</div>
+              <div>
+                <h3 class="text-lg sm:text-xl font-black">${side.dish.name}</h3>
+                <div class="flex flex-wrap gap-1 mt-1">
+                  ${side.items.map(it => `<span class="text-xs bg-[#f5ebd6] border border-[#1a110a] px-1.5 py-0.5 font-bold">${ING_MAP[it.id].emoji} ${it.id}·${it.originId.split('・')[1]}·${it.pkg}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-[#2a211c] text-white p-3 border-2 border-[#1a110a]">
+            <div class="text-xs text-amber-300">總碳排</div>
+            <div class="font-pixel-num text-2xl">${a.duelRevealed ? `${fmt(side.carbon.total)} kg` : '??? kg'}</div>
+            ${a.duelRevealed ? `<div class="text-xs text-stone-300 mt-1">食材 ${fmt(side.carbon.food)} / 運輸 ${fmt(side.carbon.transport)} / 包裝 ${fmt(side.carbon.pkg)}</div>` : ''}
+          </div>
+          ${!a.duelRevealed ? `<button onclick="chooseDuel('${key}')" class="pixel-btn bg-emerald-500 text-white font-black py-2.5 text-base">選這道比較低碳！</button>` : ''}
+        </div>
+      `;
+
+      document.getElementById('arcadeContainer').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl sm:text-2xl font-black">⚔️ 哪一道比較低碳？（第 ${a.duelRound} / ${a.duelMax} 題）</h2>
+          <button onclick="restartDuel()" class="pixel-btn bg-stone-200 text-[#1a110a] font-bold px-3 py-1 text-xs sm:text-sm">重新開始</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${renderSideCard(left, 'a')}
+          ${renderSideCard(right, 'b')}
+        </div>
+        ${a.duelRevealed ? `
+          <div class="bg-amber-100 border-4 border-[#1a110a] p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-sm font-bold">${a.duelFeedback} 小提示：別只看產地或盒子，牛羊等肉類的本體碳排常常最高喔！</div>
+            <button onclick="nextDuelRound()" class="pixel-btn bg-amber-400 text-[#1a110a] font-black px-5 py-2">${a.duelRound >= a.duelMax ? '看成績 ▶' : '下一題 ▶'}</button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function chooseDuel(key) {
+      const a = state.arcade;
+      const { a: left, b: right } = a.duelPair;
+      const isLeftLower = left.carbon.total <= right.carbon.total;
+      const correct = (key === 'a' && isLeftLower) || (key === 'b' && !isLeftLower);
+      a.duelRevealed = true;
+      if (correct) {
+        a.duelCorrect += 1;
+        a.combo += 1;
+        a.score += 100 + (a.combo - 1) * 25;
+        a.duelFeedback = `🎉 太棒了！${isLeftLower ? left.dish.name : right.dish.name} 比較低碳！`;
+        SFX.correct();
+      } else {
+        a.combo = 0;
+        a.duelFeedback = `💡 差一點！${isLeftLower ? left.dish.name : right.dish.name} 才比較低碳。`;
+        SFX.wrong();
+      }
+      saveState();
+      renderArcade();
+    }
+
+    function nextDuelRound() {
+      state.arcade.duelRound += 1;
+      if (state.arcade.duelRound <= state.arcade.duelMax) generateDuelPair();
+      SFX.beep();
+      saveState();
+      renderArcade();
+    }
+
+    function restartDuel() {
+      state.arcade.duelRound = 1;
+      state.arcade.duelCorrect = 0;
+      state.arcade.combo = 0;
+      generateDuelPair();
+      SFX.click();
+      saveState();
+      renderArcade();
+    }
+
+    function renderQuizGame() {
+      const a = state.arcade;
+      const totalQ = a.quizOrder.length;
+      if (a.quizFinished || a.quizIndex >= totalQ) {
+        const rate = totalQ > 0 ? Math.round((a.quizCorrect / totalQ) * 100) : 0;
+        renderArcadeSummary(a.quizPracticeWrongOnly ? '錯題特訓結算' : '小朋友快問快答', a.quizCorrect, totalQ, rate, true);
+        return;
+      }
+
+      const qId = a.quizOrder[a.quizIndex];
+      const item = QUIZ_BANK.find(q => q.id === qId) || QUIZ_BANK[0];
+      const wrongCount = a.quizWrongIds.length;
+
+      document.getElementById('arcadeContainer').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="bg-amber-400 border-2 border-[#1a110a] px-3 py-1 text-xs sm:text-sm font-black">${a.quizPracticeWrongOnly ? '錯題重練' : '隨機抽題'} · 第 ${a.quizIndex + 1} / ${totalQ} 題</span>
+            <span class="bg-emerald-100 border-2 border-[#1a110a] px-2.5 py-1 text-xs font-bold text-emerald-900">#${item.tag}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            ${wrongCount > 0 ? `<button onclick="startWrongPractice()" class="pixel-btn bg-rose-200 text-[#1a110a] font-bold px-3 py-1 text-xs sm:text-sm">錯題本 (${wrongCount})</button>` : ''}
+            <button onclick="restartQuiz(false)" class="pixel-btn bg-stone-200 text-[#1a110a] font-bold px-3 py-1 text-xs sm:text-sm">重新抽題</button>
+          </div>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-black leading-snug">${item.q}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${item.opts.map((opt, idx) => {
+            let cls = 'bg-white text-[#1a110a] hover:bg-amber-50';
+            if (a.quizAnswered) {
+              if (idx === item.ans) cls = 'bg-emerald-500 text-white pixel-btn-active';
+              else if (idx === a.quizSelected) cls = 'bg-rose-500 text-white pixel-btn-active';
+            }
+            return `<button ${a.quizAnswered ? 'disabled' : ''} onclick="answerQuiz(${idx})" class="pixel-btn p-4 text-left text-sm sm:text-base font-bold ${cls}">${opt}</button>`;
+          }).join('')}
+        </div>
+        ${a.quizAnswered ? `
+          <div class="bg-[#e6d5b8] border-4 border-[#1a110a] p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-sm font-bold">${a.quizSelected === item.ans ? '🌟 答對了！' : '🧩 沒關係，一起看解答：'} ${item.exp}</div>
+            <button onclick="nextQuiz()" class="pixel-btn bg-amber-400 text-[#1a110a] font-black px-5 py-2">${a.quizIndex + 1 >= totalQ ? '看徽章結算 ▶' : '下一題 ▶'}</button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function answerQuiz(idx) {
+      const a = state.arcade;
+      const qId = a.quizOrder[a.quizIndex];
+      const item = QUIZ_BANK.find(q => q.id === qId) || QUIZ_BANK[0];
+      a.quizAnswered = true;
+      a.quizSelected = idx;
+      if (idx === item.ans) {
+        a.quizCorrect += 1;
+        a.combo += 1;
+        a.score += 120 + (a.combo - 1) * 30;
+        a.quizWrongIds = a.quizWrongIds.filter(id => id !== item.id);
+        SFX.correct();
+      } else {
+        a.combo = 0;
+        if (!a.quizWrongIds.includes(item.id)) a.quizWrongIds.push(item.id);
+        SFX.wrong();
+      }
+      saveState();
+      renderArcade();
+    }
+
+    function nextQuiz() {
+      const a = state.arcade;
+      if (a.quizIndex + 1 >= a.quizOrder.length) a.quizFinished = true;
+      else { a.quizIndex += 1; a.quizAnswered = false; a.quizSelected = null; }
+      SFX.beep();
+      saveState();
+      renderArcade();
+    }
+
+    function restartQuiz(wrongOnly = false) {
+      const a = state.arcade;
+      a.quizPracticeWrongOnly = wrongOnly && a.quizWrongIds.length > 0;
+      a.quizOrder = buildShuffledQuizOrder(a.quizPracticeWrongOnly ? a.quizWrongIds : []);
+      a.quizIndex = 0;
+      a.quizCorrect = 0;
+      a.quizAnswered = false;
+      a.quizSelected = null;
+      a.quizFinished = false;
+      a.combo = 0;
+      SFX.click();
+      saveState();
+      renderArcade();
+    }
+
+    function startWrongPractice() {
+      if (state.arcade.quizWrongIds.length === 0) { showToast('目前沒有錯題，太厲害啦！'); return; }
+      restartQuiz(true);
+      showToast('已載入錯題本，一起把錯題變熟吧！');
+    }
+
+    function renderArcadeSummary(title, correct, total, rate, isQuiz) {
+      const a = state.arcade;
+      const badge = rate >= 85 ? { icon: '👨‍🍳', name: '小小綠廚神' } : rate >= 60 ? { icon: '🕵️', name: '碳足跡偵探' } : { icon: '🌱', name: '減碳小芽芽' };
+      document.getElementById('arcadeContainer').innerHTML = `
+        <div class="text-center py-7 space-y-4">
+          <div class="text-5xl animate-float">${badge.icon}</div>
+          <h2 class="text-2xl sm:text-3xl font-black">${title} — 闖關完成！</h2>
+          <div class="inline-block bg-amber-300 border-4 border-[#1a110a] px-6 py-2 text-xl font-black">徽章：${badge.name}</div>
+          <div class="flex flex-wrap justify-center gap-4 font-pixel-num text-lg sm:text-2xl font-bold text-emerald-800">
+            <span>SCORE: ${a.score}</span><span>CORRECT: ${correct} / ${total}</span><span>RATE: ${rate}%</span>
+          </div>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="${isQuiz ? 'restartQuiz(false)' : 'restartDuel()'}" class="pixel-btn bg-amber-400 text-[#1a110a] font-black px-6 py-2.5 text-base">↺ 再玩一次</button>
+            ${isQuiz && a.quizWrongIds.length > 0 ? `<button onclick="startWrongPractice()" class="pixel-btn bg-rose-500 text-white font-black px-6 py-2.5 text-base">🎯 只練錯題 (${a.quizWrongIds.length})</button>` : ''}
+            <button onclick="switchMode('game')" class="pixel-btn bg-emerald-500 text-white font-black px-6 py-2.5 text-base">🍽️ 回到桌遊活動</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 8. 初始化
+    // ==========================================
+    document.addEventListener('keydown', (e) => {
+      if (state.mode !== 'pitch') return;
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'ArrowRight') nextSlide();
+    });
+
+    function renderAll() {
+      renderModeTabs();
+      document.getElementById('view-pitch').classList.toggle('hidden', state.mode !== 'pitch');
+      document.getElementById('view-game').classList.toggle('hidden', state.mode !== 'game');
+      document.getElementById('view-arcade').classList.toggle('hidden', state.mode !== 'arcade');
+      renderPitch();
+      renderGame();
+      renderArcade();
+    }
+
+    window.onload = function() {
+      loadState();
+      renderAll();
+    };
+  </script>
+</body>
+</html>
